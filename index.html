@@ -30,9 +30,16 @@ header p{max-width:62ch;margin-top:8px}
 .tabs{display:flex;gap:8px}
 .anos{display:inline-flex;gap:4px;margin-left:6px}.anos button{border:0;background:none;font-size:.62em;min-height:44px;padding:4px 8px;font-weight:400;border-bottom:4px solid transparent}.anos [aria-pressed=true]{font-weight:700;border-color:var(--hot)}
 </style>
+<style>
+#conv{background:var(--ink);color:#fff;padding-block:12px}#conv .w{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between}#conv p{max-width:70ch}#conv .lk{color:#fff;padding:0}
+#ami{margin-top:12px;padding-top:12px;border-top:2px solid var(--ink);font-size:16px;font-weight:700;line-height:1.35}#ami b{font-size:30px;line-height:1;margin-right:8px}
+.tabs{flex-wrap:wrap}#vAmiga{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#out .act{margin-top:14px}#out p{margin-top:10px}
+</style>
+<div id="conv" hidden><div class="w"><p id="ct"></p><button class="lk" id="cs">Sair da comparação</button></div></div>
 <div class="topo w"><header><div><h1>Encruzilhômetro</h1>
 <p><span id="intro">Os livros que a Clau leu, cada um na sua casa: técnica de um lado, emoção do outro. Toque num livro que você também leu e diga onde ele cai para você.</span> <span class="mouse">Também dá para arrastar a capa.</span></p></div>
-<div class="tabs" role="group" aria-label="De quem é o tabuleiro"><button class="b on" id="vClau" aria-pressed="true">O da Clau</button><button class="b" id="vMeu" aria-pressed="false">O seu <span id="n"></span></button></div></header>
+<div class="tabs" role="group" aria-label="De quem é o tabuleiro"><button class="b on" id="vClau" aria-pressed="true">O da Clau</button><button class="b" id="vMeu" aria-pressed="false">O seu <span id="n"></span></button><button class="b" id="vAmiga" aria-pressed="false" hidden></button></div></header>
 <style>
 .topo{display:grid;gap:16px 40px;padding-top:24px}
 header{padding-block:0;display:grid;gap:16px}.fil.w{padding-inline:0;margin:0;max-width:none}
@@ -56,7 +63,7 @@ header{padding-block:0;display:grid;gap:16px}.fil.w{padding-inline:0;margin:0;ma
 @media(max-width:560px){#res{padding:16px}#res .cab{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}#pct{font-size:56px}#res .lead{font-size:15px}}
 </style>
 <section id="res" aria-live="polite" aria-label="Seu resultado"><div id="zero"><div class="int" aria-hidden="true">?%</div><h2>Seu resultado aparece aqui</h2><p>Toque numa capa do quadro para marcar um livro que você leu. Deixar onde a Clau pôs também conta: é sinal de que vocês concordam.</p></div>
-<div id="some" hidden><div class="cab"><div id="pct"></div><p class="lead" id="lead"></p></div><div class="facts" id="facts"></div>
+<div id="some" hidden><div class="cab"><div id="pct"></div><p class="lead" id="lead"></p></div><p id="ami" hidden></p><div class="facts" id="facts"></div>
 <small>A conta: mesma casa vale 100%. Cada passo de distância, na horizontal ou na vertical, tira 25 pontos.</small><div class="lks"><button class="lk" id="irx">Salvar ou compartilhar</button><button class="lk" id="limpa">Recomeçar</button></div></div></section>
 <style>
 .fil{padding-bottom:16px;display:grid;gap:10px}
@@ -116,8 +123,8 @@ header{padding-block:0;display:grid;gap:16px}.fil.w{padding-inline:0;margin:0;ma
 <style>
 footer{background:var(--ink);color:#f6e6df;padding-block:26px}footer a{color:#fff}
 </style>
-<section id="exp" hidden aria-labelledby="et"><div><h2 id="et">Quer mostrar para alguém?</h2><p>É opcional. O jogo funciona sem salvar nem postar nada. Se postar, marque <b>@EncruzilhadaDosLivros</b>.</p></div>
-<div class="act"><label for="nome">Seu nome na imagem, se quiser<input id="nome" maxlength="22" autocomplete="off"></label><button class="b go" id="gera">Gerar minha imagem</button><button class="b" id="copia">Copiar em texto</button></div></section></main>
+<section id="exp" hidden aria-labelledby="et"><div><h2 id="et">Quer mostrar para alguém?</h2><p>É opcional. O jogo funciona sem salvar nem postar nada. Se postar, marque <b>@EncruzilhadaDosLivros</b>.</p><p>O link leva os livros que você marcou e o nome, se você puser.</p></div>
+<div class="act"><label for="nome">Seu nome, se quiser<input id="nome" maxlength="22" autocomplete="off"></label><button class="b go" id="gera">Gerar minha imagem</button><button class="b" id="manda">Mandar link para comparar</button><button class="b" id="copia">Copiar em texto</button></div></section></main>
 <footer><div class="w">Um jogo do <a href="https://encruzilhada.ca">Encruzilhada dos Livros</a>. Suas marcas ficam só neste aparelho.</div></footer>
 
 <style>
@@ -129,7 +136,7 @@ dialog::backdrop{background:#17100eb0}
 .pick .tx{font-size:13px;line-height:1.15;overflow-wrap:anywhere}.pick .tx{overflow-wrap:normal}@media(max-width:560px){.pick .tx:nth-child(-n+6){writing-mode:vertical-rl;rotate:180deg;justify-self:center;text-align:left;white-space:nowrap}}
 .pick .tx:nth-child(6n+1){text-align:right;padding-right:4px;max-width:92px;overflow-wrap:normal}
 .pick button{height:44px;border:0;border-radius:6px;font-size:13px;font-weight:700;padding:0;color:var(--ink)}
-.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--ink)}
+.pick button{line-height:1.15;overflow:hidden}.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--ink)}
 .d .q{margin-top:18px;font-weight:700}.d .say{margin-top:10px;min-height:1.5em}
 .d .act{margin-top:14px}
 .lst{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}.lst button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;background:#f3e5de;border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.3}.lst img{width:42px;flex:none}.lst .s{display:block;color:var(--soft);font-size:14px}
@@ -166,24 +173,36 @@ const dist=b=>Math.abs(mine[b.id][0]-b.c)+Math.abs(mine[b.id][1]-b.r);
 const fora={y:new Set,l:new Set,p:new Set};
 const idi=b=>b.pt?'em português':'ainda não traduzido',pais=b=>b.p.split(' / ');
 const cabe=(b,g)=>(g==='y'||!fora.y.has(String(b.y)))&&(g==='l'||!fora.l.has(idi(b)))&&(g==='p'||pais(b).some(p=>!fora.p.has(p)));
-const passa=b=>!!mine[b.id]||cabe(b);
+// comparação: o link traz #de=Nome&25=james31.foster40 (id do livro, coluna, linha)
+let F=null;const deF=b=>F?.m[b.id]||null;
+function leLink(){F=null;try{const h=location.hash.slice(1);if(!h)return;let nome='';const cru=[];
+ for(const p of h.split('&')){const i=p.indexOf('='),k=p.slice(0,i),v=p.slice(i+1);if(k==='de')nome=decodeURIComponent(v).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,22);
+  else if(/^\d\d$/.test(k))for(const t of v.split('.').slice(0,600)){const m=/^([a-z0-9]+)([0-4])([0-4])$/.exec(t);if(m)cru.push(['20'+k+'-'+m[1],[+m[2],+m[3]]])}}
+ if(cru.length)F={nome:nome||'quem te convidou',cru,m:{}}}catch(e){F=null}}
+function convite(){if(F)for(const [id,p] of F.cru)if(Object.hasOwn(by,id))F.m[id]=p;const n=F?Object.keys(F.m).length:0;
+ $('conv').hidden=$('vAmiga').hidden=!F;if(F){$('ct').textContent=(F.nome==='quem te convidou'?'Você recebeu um convite':F.nome+' te convidou')+` para comparar leituras: ${n===1?'1 livro':n+' livros'}. Toque nos que você também leu e veja quanto vocês concordam.`;$('vAmiga').textContent='O de '+F.nome}}
+const meuLink=()=>{const g={};for(const id in mine){const [y,k]=[id.slice(2,4),id.slice(5)];(g[y]=g[y]||[]).push(k+mine[id].join(''))}const nm=$('nome').value.trim();
+ return 'https://encruzilhometro.encruzilhada.ca/#'+(nm?'de='+encodeURIComponent(nm).replace(/[!'()*.]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase())+'&':'')+Object.keys(g).sort().map(y=>y+'='+g[y].join('.')).join('&')};
+const base=b=>view==='amiga'&&deF(b)||[b.c,b.r],longeDe=(b,p)=>Math.abs(mine[b.id][0]-p[0])+Math.abs(mine[b.id][1]-p[1]);
+const passa=b=>view==='amiga'?!!deF(b)&&cabe(b):!!mine[b.id]||cabe(b);
 const temFiltro=()=>fora.y.size+fora.l.size+fora.p.size>0;
 const VIS=()=>LIVROS.filter(passa);
-const pos=b=>view==='meu'&&mine[b.id]?mine[b.id]:[b.c,b.r];
-const lidos=()=>VIS().filter(b=>mine[b.id]);
+const pos=b=>view==='meu'&&mine[b.id]?mine[b.id]:base(b);
+const lidos=()=>LIVROS.filter(b=>mine[b.id]);
 
 function board(){
  let h=`<div class="lg"><img src="${LOGO}" alt="Encruzilhômetro"></div>`+COLS.map((n,c)=>`<div class="hc" style="background:${CORES.cols[c]}"><span>${n}</span><i aria-hidden="true">${CE[c]}</i></div>`).join('');
  for(let r=0;r<5;r++){h+=`<div class="hr" style="background:${CORES.rows[r]}"><span>${ROWS[r]}</span><i aria-hidden="true">${RE[r]}</i></div>`;
   for(let c=0;c<5;c++){const bs=VIS().filter(b=>{const p=pos(b);return p[0]===c&&p[1]===r}),nm=NOMES[c+','+r];
    h+=`<div class="cell${nm?' hasem':''}${bs.length>(innerWidth<761?8:12)?' m':''}" data-c="${c}" data-r="${r}" style="background:${CORES.cells[r][c]}"><button class="all" aria-label="${esc(casa(c,r))}: ${bs.length===1?'1 livro':bs.length+' livros'}"></button>`+
-   bs.map(b=>{const m=mine[b.id];return `<button class="bk ${m?'yes':''} ${m&&dist(b)?'moved':''} ${view==='meu'&&!m?'no':''}" data-id="${b.id}" title="${esc(b.t)}" aria-label="${esc(b.t+', '+b.a)}">${img(b.id)}</button>`}).join('')+(nm?`<em><span>${nm}</span></em>`:'')+'</div>'}}
+   bs.map(b=>{const m=mine[b.id];return `<button class="bk ${m?'yes':''} ${m&&longeDe(b,base(b))?'moved':''} ${view==='meu'&&!m?'no':''}" data-id="${b.id}" title="${esc(b.t)}" aria-label="${esc(b.t+', '+b.a)}">${img(b.id)}</button>`}).join('')+(nm?`<em><span>${nm}</span></em>`:'')+'</div>'}}
  $('board').innerHTML=h;
- for(const [i,v] of [['vClau','clau'],['vMeu','meu']]){$(i).classList.toggle('on',view===v);$(i).setAttribute('aria-pressed',view===v)}
+ for(const [i,v] of [['vClau','clau'],['vMeu','meu'],['vAmiga','amiga']]){$(i).classList.toggle('on',view===v);$(i).setAttribute('aria-pressed',view===v)}
  nCapas();const n=lidos().length;$('n').textContent=n?`(${n})`:'';
- $('leg').textContent=!n?'':view==='meu'?'Apagados: os que você não marcou. Bolinha vazada: você discordou da Clau.':'Com bolinha: os que você leu.';
+ $('leg').textContent=view==='amiga'?`Aqui estão só os livros que ${F.nome} marcou. Com bolinha: os que você também leu.`:!n?'':view==='meu'?'Apagados: os que você não marcou. Bolinha vazada: você discordou da Clau.':'Com bolinha: os que você leu.';
 }
 const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function comum(){if(!F)return null;const L=LIVROS.filter(b=>mine[b.id]&&deF(b));return{n:L.length,pct:L.length?Math.round(L.reduce((s,b)=>s+Math.max(0,100-25*longeDe(b,deF(b))),0)/L.length):0}}
 function conta(){const L=lidos();if(!L.length)return null;
  const pct=Math.round(L.reduce((s,b)=>s+Math.max(0,100-25*dist(b)),0)/L.length),iguais=L.filter(b=>!dist(b)).length;
  const briga=L.slice().sort((a,b)=>dist(b)-dist(a))[0],mean=f=>L.reduce((s,b)=>s+f(b),0)/L.length;
@@ -193,13 +212,14 @@ function conta(){const L=lidos();if(!L.length)return null;
   const T=lado(tec,b=>mine[b.id][0]-b.c),E=lado(emo,b=>b.r-mine[b.id][1]);
   tend=TEND[T+','+E]||'Vocês leem de um jeito parecido: nenhuma tendência forte para lado nenhum.'}
  return{L,pct,iguais,briga,tend}}
-let longe=false,temK=null;const faixinha=k=>{temK=k;$('mini').classList.toggle('on',longe&&!!k);if(k){$('mp').textContent=k.pct+'%';$('mt').textContent='de acordo com a Clau, em '+(k.L.length===1?'1 livro':k.L.length+' livros')}};
+let longe=false,temK=null;const faixinha=k=>{temK=k;$('mini').classList.toggle('on',longe&&!!k);if(k){$('mp').textContent=k.pct+'%';$('mt').textContent='de acordo com a Clau, em '+(k.L.length===1?'1 livro':k.L.length+' livros');const a=comum();if(a?.n)$('mt').textContent+=`. ${a.pct}% com ${F.nome}`}};
 new IntersectionObserver(e=>{const x=e[e.length-1];longe=!x.isIntersecting&&x.boundingClientRect.top<0;faixinha(temK)}).observe($('res'));
 $('mv').onclick=()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('irx').onclick=()=>{$('exp').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(matchMedia('(hover:hover)').matches)$('nome').focus({preventScroll:true})};$('imf').onclick=()=>$('im').close();
 // o quadro não sai do lugar quando o cartão do topo muda de altura
 function result(){const a=$('board').getBoundingClientRect().top;desenha();const d=$('board').getBoundingClientRect().top-a;if(d&&scrollY>0)scrollBy({top:d,behavior:'instant'})}
 function desenha(){const k=conta();$('zero').hidden=!!k;$('some').hidden=$('exp').hidden=!k;$('out').innerHTML='';faixinha(k);if(!k)return;
  $('pct').textContent=k.pct+'%';$('lead').textContent=`de acordo com a Clau. ${k.L.length===1?'Você marcou 1 livro':'Você marcou '+k.L.length+' livros'} e ${k.iguais===0?'não repetiu nenhuma casa':k.iguais===1?'repetiu a casa dela em 1':'repetiu a casa dela em '+k.iguais}.`;
+ const a=comum();$('ami').hidden=!a;if(a)$('ami').innerHTML=a.n?`<b>${a.pct}%</b>de acordo com ${esc(F.nome)}, em ${a.n===1?'1 livro que vocês leram':a.n+' livros que vocês leram'}.`:`Nenhum livro em comum com ${esc(F.nome)} até agora.`;
  const b=k.briga;$('facts').innerHTML=(dist(b)?`<p>${img(b.id)}<span><b>A maior briga: ${esc(b.t)}.</b><br>Casa da Clau: ${casa(b.c,b.r)}. Sua casa: ${casa(...mine[b.id])}.</span></p>`:'<p><span><b>Nenhuma briga até agora.</b><br>Você deixou tudo onde a Clau pôs.</span></p>')+`<p><span>${k.tend}</span></p>`}
 const all=()=>{board();result()};
 const chk=(g,v,n)=>`<label class="ck"><input type="checkbox" data-g="${g}" value="${esc(v)}" ${fora[g].has(v)?'':'checked'}><span>${esc(v)} (<span data-n>${n}</span>)</span></label>`;
@@ -208,7 +228,7 @@ function caixas(){const m={y:{},l:{},p:{}};LIVROS.forEach(b=>{for(const [g,ks] o
  $('pn').textContent='('+Object.keys(m.p).length+')'}
 // o número ao lado de cada caixa conta os livros que cabem nas outras seleções
 const numeros=()=>document.querySelectorAll('.ck input').forEach(i=>{const g=i.dataset.g,v=i.value;i.parentNode.querySelector('[data-n]').textContent=LIVROS.filter(b=>cabe(b,g)&&(g==='y'?String(b.y)===v:g==='l'?idi(b)===v:pais(b).includes(v))).length});
-const nCapas=()=>{numeros();const n=VIS().length,m=lidos().length;$('fn').textContent=(n===1?'1 capa':n+' capas')+(n<LIVROS.length?' de '+LIVROS.length:'')+'.'+(temFiltro()&&m?' Os livros que você marcou continuam à vista.':'')};
+const nCapas=()=>{numeros();const n=VIS().length,m=lidos().length;if(view==='amiga'){$('fn').textContent=(n===1?'1 capa':n+' capas')+` de ${F.nome}. Para ver todas, toque em O da Clau.`;return}$('fn').textContent=(n===1?'1 capa':n+' capas')+(n<LIVROS.length?' de '+LIVROS.length:'')+'.'+(temFiltro()&&m?' Os livros que você marcou continuam à vista.':'')};
 function filtra(){nCapas();board();result()}
 document.querySelector('.fil').addEventListener('change',e=>{const i=e.target;if(!i.dataset.g)return;fora[i.dataset.g][i.checked?'delete':'add'](i.value);filtra()});
 $('fp').addEventListener('click',e=>{const a=e.target.dataset.all;if(a===undefined)return;$('fp').querySelectorAll('input').forEach(i=>{i.checked=a==='1';fora.p[i.checked?'delete':'add'](i.value)});filtra()});
@@ -216,18 +236,18 @@ let tt;function toast(s){const t=$('toast');t.textContent=s;t.hidden=false;clear
 function put(id,c,r){mine[id]=[c,r];save()}
 
 const D=$('dlg');
-function livro(id){const b=by[id];const draw=()=>{const m=mine[id];
+function livro(id){const b=by[id];const f=deF(b),eqF=view==='amiga'&&f,draw=()=>{const m=mine[id];
  let g='<span></span>'+COLS.map((n,c)=>CE[c]?`<span title="${n}">${CE[c]}</span>`:`<span class="tx">${n}</span>`).join('');
- for(let r=0;r<5;r++){g+=RE[r]?`<span title="${ROWS[r]}">${RE[r]}</span>`:`<span class="tx">${ROWS[r]}</span>`;for(let c=0;c<5;c++)g+=`<button data-c="${c}" data-r="${r}" style="background:${CORES.cells[r][c]}" aria-pressed="${!!m&&m[0]===c&&m[1]===r}" aria-label="${esc(casa(c,r))}">${b.c===c&&b.r===r?'Clau':''}</button>`}
- D.innerHTML=`<div class="d"><div class="top">${img(id,'Capa de '+b.t)}<div><h2>${esc(b.t)}</h2><p>${esc(b.a)}</p><p>${b.pt?'Tem edição em português.':'Ainda sem edição em português, até onde sei.'}</p>${b.l&&b.l!=='sem texto'?`<p>A Clau leu em ${b.l}${b.o?', como <i>'+esc(b.o)+'</i>':''}.</p>`:''}<p>${b.y===2025?'Livro de 2025. ':''}Casa da Clau: ${casa(b.c,b.r)}.</p><p><a href="${b.v}" target="_blank" rel="noopener">Ver o vídeo${b.m?' em '+b.m:''}</a></p></div></div><p class="q">Você leu? Onde ele cai para você?</p><div class="pick">${g}</div><p class="say">${m?'Sua casa: <b>'+casa(...m)+'</b>.':'Na horizontal, a técnica. Na vertical, a emoção.'}</p><div class="act">${m?'<button class="b go" data-x="ok">Pronto</button><button class="b" data-x="no">Não li</button>':'<button class="b go" data-x="eq">Li e concordo</button><button class="b" data-x="ok">Fechar</button>'}</div></div>`};
+ for(let r=0;r<5;r++){g+=RE[r]?`<span title="${ROWS[r]}">${RE[r]}</span>`:`<span class="tx">${ROWS[r]}</span>`;for(let c=0;c<5;c++)g+=`<button data-c="${c}" data-r="${r}" style="background:${CORES.cells[r][c]}" aria-pressed="${!!m&&m[0]===c&&m[1]===r}" aria-label="${esc(casa(c,r))}">${[b.c===c&&b.r===r?'Clau':'',f&&f[0]===c&&f[1]===r?esc(F.nome.split(' ')[0].slice(0,8)):''].filter(Boolean).join('<br>')}</button>`}
+ D.innerHTML=`<div class="d"><div class="top">${img(id,'Capa de '+b.t)}<div><h2>${esc(b.t)}</h2><p>${esc(b.a)}</p><p>${b.pt?'Tem edição em português.':'Ainda sem edição em português, até onde sei.'}</p>${b.l&&b.l!=='sem texto'?`<p>A Clau leu em ${b.l}${b.o?', como <i>'+esc(b.o)+'</i>':''}.</p>`:''}<p>${b.y===2025?'Livro de 2025. ':''}Casa da Clau: ${casa(b.c,b.r)}.${f?' Casa de '+esc(F.nome)+': '+casa(...f)+'.':''}</p><p><a href="${b.v}" target="_blank" rel="noopener">Ver o vídeo${b.m?' em '+b.m:''}</a></p></div></div><p class="q">Você leu? Onde ele cai para você?</p><div class="pick">${g}</div><p class="say">${m?'Sua casa: <b>'+casa(...m)+'</b>.':'Na horizontal, a técnica. Na vertical, a emoção.'}</p><div class="act">${m?'<button class="b go" data-x="ok">Pronto</button><button class="b" data-x="no">Não li</button>':'<button class="b go" data-x="eq">'+(eqF?'Li e concordo com '+esc(F.nome):'Li e concordo')+'</button><button class="b" data-x="ok">Fechar</button>'}</div></div>`};
  draw();D.onclick=e=>{if(e.target===D)return D.close();const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.c){put(id,+t.dataset.c,+t.dataset.r);view='meu';draw();D.querySelector(`[data-c="${t.dataset.c}"][data-r="${t.dataset.r}"]`).focus();all()}
+  if(t.dataset.c){put(id,+t.dataset.c,+t.dataset.r);if(view!=='amiga')view='meu';draw();D.querySelector(`[data-c="${t.dataset.c}"][data-r="${t.dataset.r}"]`).focus();all()}
   else if(t.dataset.x==='no'){delete mine[id];save();all();D.close()}
-  else if(t.dataset.x==='eq'){put(id,b.c,b.r);all();D.close();toast('Marcado: vocês concordam.')}else D.close()};
+  else if(t.dataset.x==='eq'){put(id,...(eqF||[b.c,b.r]));all();D.close();toast('Marcado: vocês concordam.')}else D.close()};
  if(!D.open)D.showModal();D.scrollTop=0}
 function lista(c,r){const bs=VIS().filter(b=>{const p=pos(b);return p[0]===c&&p[1]===r});
- if(bs.length===1)return livro(bs[0].id);
- D.innerHTML=`<div class="d"><h2>${esc(NOMES[c+','+r]||ROWS[r]+', '+COLS[c].toLowerCase())}</h2><p style="margin-top:4px">${NOMES[c+','+r]?ROWS[r]+', '+COLS[c].toLowerCase()+'. ':''}${bs.length?bs.length+' livros nesta casa.':'Nenhum livro nesta casa'+(temFiltro()?' com essa seleção.':view==='clau'?'. A Clau não pôs nada aqui.':' ainda.')}</p><ul class="lst">${bs.map(b=>`<li><button data-id="${b.id}">${img(b.id)}<span><b>${esc(b.t)}</b><span class="s">${esc(b.a)}${mine[b.id]?' · você leu':''}</span></span></button></li>`).join('')}</ul><div class="act"><button class="b" data-x="1">Fechar</button></div></div>`;
+ if(bs.length===1)return livro(bs[0].id);if(F)bs.sort((a,b)=>!!deF(b)-!!deF(a));
+ D.innerHTML=`<div class="d"><h2>${esc(NOMES[c+','+r]||ROWS[r]+', '+COLS[c].toLowerCase())}</h2><p style="margin-top:4px">${NOMES[c+','+r]?ROWS[r]+', '+COLS[c].toLowerCase()+'. ':''}${bs.length?bs.length+' livros nesta casa.':'Nenhum livro nesta casa'+(temFiltro()?' com essa seleção.':view==='clau'?'. A Clau não pôs nada aqui.':' ainda.')}</p><ul class="lst">${bs.map(b=>`<li><button data-id="${b.id}">${img(b.id)}<span><b>${esc(b.t)}</b><span class="s">${esc(b.a)}${deF(b)?' · '+esc(F.nome)+' leu':''}${mine[b.id]?' · você leu':''}</span></span></button></li>`).join('')}</ul><div class="act"><button class="b" data-x="1">Fechar</button></div></div>`;
  D.onclick=e=>{if(e.target===D)return D.close();const t=e.target.closest('button');if(t)t.dataset.id?livro(t.dataset.id):D.close()};D.showModal();D.scrollTop=0}
 
 const BD=$('board');
@@ -236,12 +256,20 @@ BD.addEventListener('pointerdown',e=>{skip=false;const b=e.target.closest('.bk')
 const cellAt=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.cell');
 addEventListener('pointermove',e=>{if(!drag)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.g=new Image;drag.g.id='ghost';drag.g.src=CAPAS[drag.id];document.body.append(drag.g)}
  drag.g.style.left=e.clientX+'px';drag.g.style.top=e.clientY+'px';document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));cellAt(e)?.classList.add('over')});
-addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();skip=true;setTimeout(()=>skip=false,0);const c=cellAt(e);if(c){const first=view==='clau';put(d.id,+c.dataset.c,+c.dataset.r);view='meu';all();toast(first?'Este agora é o seu tabuleiro. O da Clau continua no botão ao lado.':by[d.id].t+': '+casa(...mine[d.id])+'.')}else all()});
+addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();skip=true;setTimeout(()=>skip=false,0);const c=cellAt(e);if(c){const first=view!=='meu';put(d.id,+c.dataset.c,+c.dataset.r);view='meu';all();toast(first?'Este agora é o seu tabuleiro. O da Clau continua no botão ao lado.':by[d.id].t+': '+casa(...mine[d.id])+'.')}else all()});
 addEventListener('pointercancel',()=>{drag?.g?.remove();drag=null});
 
+$('vAmiga').onclick=()=>{view='amiga';board()};
+$('cs').onclick=()=>{F=null;history.replaceState(null,'',location.pathname+location.search);if(view==='amiga')view=lidos().length?'meu':'clau';convite();all()};
+addEventListener('hashchange',()=>{leLink();convite();view=F?'amiga':view==='amiga'?'clau':view;all();scrollTo({top:0})});
+const celular=matchMedia('(pointer:coarse)').matches;
+async function copiar(s,ok){try{await navigator.clipboard.writeText(s);toast(ok)}catch(e){$('out').innerHTML='<p>Copie daqui:</p><textarea readonly rows="5" style="width:100%;font:inherit"></textarea>';const t=$('out').querySelector('textarea');t.value=s;if(!$('im').open)$('im').showModal();t.select()}}
+$('manda').onclick=async()=>{const k=conta(),text=`Concordo ${k.pct}% com a Clau no Encruzilhômetro. E nós, quanto concordamos?`,url=meuLink();
+ if(celular&&navigator.share){try{await navigator.share({title:'Encruzilhômetro',text,url});return}catch(e){if(e.name==='AbortError')return}}
+ copiar(text+' '+url,'Link copiado. Agora é só colar e mandar.')};
 $('vClau').onclick=()=>{view='clau';board()};$('vMeu').onclick=()=>{view='meu';board();if(!lidos().length)toast('Marque um livro que você leu para começar o seu.')};
 let sure=0;$('limpa').onclick=e=>{if(!sure){sure=1;e.target.textContent='Apagar tudo mesmo?';setTimeout(()=>{sure=0;$('limpa').textContent='Recomeçar'},3500);return}mine={};save();view='clau';all();scrollTo({top:0})};
-$('copia').onclick=async()=>{const k=conta(),s=`Meu Encruzilhômetro: ${k.pct}% de acordo com a Clau\n\n`+k.L.map(b=>`• ${b.t}, de ${b.a}: ${casa(...mine[b.id])}`).join('\n')+'\n\n@EncruzilhadaDosLivros\nencruzilhada.ca';try{await navigator.clipboard.writeText(s);toast('Lista copiada.')}catch(e){toast('O navegador não deixou copiar.')}};
+$('copia').onclick=async()=>{const k=conta(),s=`Meu Encruzilhômetro: ${k.pct}% de acordo com a Clau\n\n`+k.L.map(b=>`• ${b.t}, de ${b.a}: ${casa(...mine[b.id])}`).join('\n')+'\n\n@EncruzilhadaDosLivros\nencruzilhometro.encruzilhada.ca';copiar(s,'Lista copiada.')};
 
 const load=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});
 function wrap(x,t,w){const o=[];let l='';for(const p of t.split(' ')){if(l&&x.measureText(l+' '+p).width>w){o.push(l);l=p}else l=l?l+' '+p:p}o.push(l);return o}
@@ -270,14 +298,17 @@ async function pintar(){const k=conta(),W=1080,H=1920,cv=document.createElement(
  {let Y=Math.max(y+28,yb+456);const f=34,s=44,g=14,ic=(k,X)=>{x.save();x.translate(X,Y-12-s/2);x.scale(s/24,s/24);x.strokeStyle='#17100e';x.lineWidth=2;x.lineCap=x.lineJoin='round';IC[k].forEach(p=>x.stroke(new Path2D(p)));x.restore();return X+s+g};
   tx('@EncruzilhadaDosLivros',ic('ig',ic('yt',57)),Y,`700 ${f}px`);Y+=54;tx('encruzilhada.ca',ic('web',57),Y,`700 ${f}px`)}
  return cv}
-$('gera').onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{const cv=await pintar(),url=cv.toDataURL('image/jpeg',.92),o=$('out');o.innerHTML=`<img src="${url}" alt="Seu Encruzilhômetro, pronto para postar"><p style="margin-top:12px" id="how">No celular, segure o dedo na imagem para salvar.</p><p>Vai postar? Marque <b>@EncruzilhadaDosLivros</b>.</p>`;
- const fn='meu-encruzilhometro.jpg',s=document.createElement('button');s.className='b go';s.textContent='Baixar imagem';s.style.marginTop='12px';
+$('gera').onclick=async e=>{const bt=e.currentTarget;bt.disabled=true;try{const k=conta(),cv=await pintar(),url=cv.toDataURL('image/jpeg',.92),o=$('out'),fn='meu-encruzilhometro.jpg',blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
+ o.innerHTML=`<img src="${url}" alt="Seu Encruzilhômetro, pronto para postar"><div class="act"></div>`;const A=o.querySelector('.act'),bot=(t,go,f)=>{const s=document.createElement('button');s.className='b'+(go?' go':'');s.textContent=t;s.onclick=f;A.append(s)};
+ let mandar=null;try{const f=new File([blob],fn,{type:'image/jpeg'});if(celular&&navigator.canShare?.({files:[f]}))mandar=f}catch(_){}
+ if(mandar)bot('Compartilhar',1,async()=>{try{await navigator.share({files:[mandar],text:`Meu Encruzilhômetro: ${k.pct}% de acordo com a Clau. Faça o seu: https://encruzilhometro.encruzilhada.ca`})}catch(e){if(e.name!=='AbortError')toast('Não consegui abrir o menu. Baixe a imagem.')}});
  const dl=window.claude?.use?await Promise.race([claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),2500))]).catch(()=>null):0;
- if(dl||dl===0){o.append(s);s.onclick=async()=>{if(dl){try{await dl.save({filename:fn,data:await new Promise(r=>cv.toBlob(r,'image/jpeg',.92))})}catch(_){}}else{const a=document.createElement('a');a.href=url;a.download=fn;a.click()}}}
+ if(dl||dl===0)bot('Baixar imagem',!mandar,async()=>{if(dl){try{await dl.save({filename:fn,data:blob})}catch(_){}}else{const a=document.createElement('a');a.href=url;a.download=fn;a.click()}});
+ o.insertAdjacentHTML('beforeend',(celular&&!mandar?'<p>Você também pode segurar o dedo na imagem para salvar.</p>':'')+'<p>Vai postar? Marque <b>@EncruzilhadaDosLivros</b>.</p>');
  $('im').showModal()}catch(_){toast('Não consegui gerar a imagem. Tente de novo.')}bt.disabled=false};
 const carrega=y=>new Promise((r,j)=>{const s=document.createElement('script');s.src=y+'.js';s.onload=()=>r();s.onerror=j;document.body.append(s)});
 function entra(y){const A=ANOS[y];if(A.cores)CORES=A.cores;for(const b of A.livros){const id=y+'-'+b.id;CAPAS[id]=A.capas[b.id];b.id=id;b.y=y;by[id]=b;b.pr=[b.c,b.r];if(RASCUNHO&&vale(ajuste[id]))[b.c,b.r]=ajuste[id];if(vale(guard[id])&&!mine[id])mine[id]=guard[id]}
- LIVROS=LIVROS.concat(A.livros);caixas();filtra();faixa()}
+ LIVROS=LIVROS.concat(A.livros);convite();caixas();filtra();faixa()}
 function faixa(){const L=LIVROS.filter(b=>b.y===2025),n=L.filter(b=>ajuste[b.id]).length;$('rasc').hidden=!RASCUNHO||!L.length;$('rt').textContent=`A coluna de técnica dos ${L.length} livros de 2025 é provisória: veio das suas estrelas no Goodreads. ${n?n+' já conferidos.':'Confira antes de abrir a página para o público.'}`}
 let ai=0;const AJ=$('adj');
 function ajusta(){const L=LIVROS.filter(b=>b.y===2025),ok=L.filter(b=>ajuste[b.id]).length,b=L[ai];
@@ -295,6 +326,7 @@ AJ.onclick=async e=>{const t=e.target.closest('button');if(!t)return;const L=LIV
  else AJ.close()};
 AJ.addEventListener('close',()=>{faixa();filtra()});
 let lw=innerWidth<761;addEventListener('resize',()=>{const n=innerWidth<761;if(n!==lw){lw=n;board()}});
-(async()=>{for(const y of LISTA){try{await carrega(y);entra(y)}catch(e){toast('Não consegui carregar os livros de '+y+'. Recarregue a página.')}}})();
+leLink();if(F)view='amiga';
+(async()=>{for(const y of LISTA){try{await carrega(y);entra(y)}catch(e){toast('Não consegui carregar os livros de '+y+'. Recarregue a página.')}}if(F&&!Object.keys(F.m).length){F=null;view='clau';convite();all()}})();
 }
 </script></body></html>
