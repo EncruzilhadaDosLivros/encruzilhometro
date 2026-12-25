@@ -26,7 +26,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <style>
 header{padding-block:24px 16px;display:flex;gap:14px 32px;align-items:end;justify-content:space-between;flex-wrap:wrap}
 header h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:700}
-header p{max-width:62ch;margin-top:8px}
+header .yt a{color:inherit;font-weight:700;display:inline-block;padding-block:6px}header .yt a:hover{color:var(--deep)}header .yt{margin-top:2px!important}header p{max-width:62ch;margin-top:8px}
 .tabs{display:flex;gap:8px}
 .anos{display:inline-flex;gap:4px;margin-left:6px}.anos button{border:0;background:none;font-size:.62em;min-height:44px;padding:4px 8px;font-weight:400;border-bottom:4px solid transparent}.anos [aria-pressed=true]{font-weight:700;border-color:var(--hot)}
 </style>
@@ -38,7 +38,7 @@ header p{max-width:62ch;margin-top:8px}
 </style>
 <div id="conv" hidden><div class="w"><p id="ct"></p><button class="lk" id="cs">Sair da comparação</button></div></div>
 <div class="topo w"><header><div><h1>Encruzilhômetro</h1>
-<p><span id="intro">Os livros que a Clau leu, cada um na sua casa: técnica de um lado, emoção do outro. Toque num livro que você também leu e diga onde ele cai para você.</span> <span class="mouse">Também dá para arrastar a capa.</span></p></div>
+<p><span id="intro">É o balanço de leituras da Clau, do canal Encruzilhada dos Livros. Cada livro ganha uma casa: técnica de um lado, emoção do outro. Toque num livro que você também leu e diga onde ele cai para você.</span> <span class="mouse">Também dá para arrastar a capa.</span></p><p class="yt"><a href="https://www.youtube.com/playlist?list=PLKtdhGj0jRmU" target="_blank" rel="noopener">Assista aos vídeos do Encruzilhômetro no YouTube</a></p></div>
 <div class="tabs" role="group" aria-label="De quem é o tabuleiro"><button class="b on" id="vClau" aria-pressed="true">O da Clau</button><button class="b" id="vMeu" aria-pressed="false">O seu <span id="n"></span></button><button class="b" id="vAmiga" aria-pressed="false" hidden></button></div></header>
 <style>
 .topo{display:grid;gap:16px 40px;padding-top:24px}
